@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="The VexCoreAI public homepage is in progress. Visit our organization on GitHub."
+      content="VexLab is the VexCoreAI homelab project, built around SSH, PVE, Docker, and Hermes."
     />
     <meta name="theme-color" content="#f3efe3" />
-    <title>VexCoreAI | A public home in progress</title>
+    <link rel="icon" href="data:," />
+    <title>VexLab | VexCoreAI Homelab</title>
     <style>
       :root {
         color-scheme: light;
@@ -99,9 +100,12 @@
 
       .headline {
         margin: 0;
-        font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+        font-family: Impact, Haettenschweiler, "Arial Narrow Bold",
+          "Liberation Sans Narrow", "Nimbus Sans Narrow", sans-serif;
         font-size: clamp(4rem, 17vw, 14rem);
-        font-weight: 500;
+        font-weight: 700;
+        font-stretch: condensed;
+        font-synthesis-weight: none;
         letter-spacing: -0.055em;
         line-height: 0.82;
         text-transform: none;
@@ -133,6 +137,28 @@
         max-width: 30rem;
         font-size: clamp(1.15rem, 2.3vw, 1.8rem);
         line-height: 1.35;
+      }
+
+      .stack-label {
+        margin: 1.5rem 0 0.6rem;
+        font-size: 0.875rem;
+        font-weight: 650;
+      }
+
+      .stack-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+        margin: 0;
+        padding: 0.75rem 0;
+        border-top: 1px solid rgb(23 25 21 / 28%);
+        border-bottom: 1px solid rgb(23 25 21 / 28%);
+        list-style: none;
+      }
+
+      .stack-list li {
+        font-size: 1rem;
+        font-weight: 700;
       }
 
       .github-link {
@@ -224,16 +250,23 @@
       </header>
 
       <main class="site-main">
-        <h1 class="headline">VexCoreAI</h1>
+        <h1 class="headline">VexLab</h1>
 
         <section class="intro" aria-label="Site status and next step">
-          <p class="status">A public home is taking shape.</p>
+          <p class="status">Homelab project</p>
           <div>
             <p class="invitation">
-              In the meantime, visit the VexCoreAI organization on GitHub.
+              VexLab is the VexCoreAI homelab project, built around:
             </p>
-            <a class="github-link" href="https://github.com/VexCoreAI">
-              Visit VexCoreAI on GitHub
+            <p class="stack-label" id="stack-label">Project components</p>
+            <ul class="stack-list" aria-labelledby="stack-label">
+              <li>SSH</li>
+              <li>PVE</li>
+              <li>Docker</li>
+              <li>Hermes</li>
+            </ul>
+            <a class="github-link" href="https://github.com/VexCoreAI/vexlab">
+              View VexLab repository
             </a>
           </div>
         </section>
