@@ -1,1 +1,13 @@
 .vercel/
+/target/
+/node_modules/
+/public/build/
+/public/hot
+/bootstrap/ssr/
+/database/*.sqlite
+/storage/*.key
+/storage/logs/
+/storage/framework/
+.env
+.env.backup
+.DS_Store
