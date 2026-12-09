@@ -1,0 +1,18 @@
+name: vexcore
+services:
+  vexcore:
+    build: .
+    image: vexcore:local
+    container_name: vexcore
+    restart: unless-stopped
+    ports:
+      - "100.64.1.100:4180:8000"
+    volumes:
+      - ./data/database:/app/database
+      - ./data/storage:/app/storage
+    environment:
+      APP_NAME: VexCoreAI
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: https://vexcore.ai.id
+      APP_KEY: ${APP_KEY:?APP_KEY must be set in .env}

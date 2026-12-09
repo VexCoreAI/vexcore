@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta
             name="description"
-            content="VexLab is the VexCoreAI homelab project, built around SSH, PVE, Docker, and Hermes."
+            content="VexCoreAI — Self-hosted infrastructure, RouterOS network topology (VexView), and AI operations platform."
         >
-        <meta name="theme-color" content="#f3efe3">
+        <meta name="theme-color" content="#090b0f">
         <link rel="icon" href="data:,">
-        <title>VexLab | VexCoreAI Homelab</title>
+        <title>VexCoreAI</title>
 
         {{ vite_react_refresh() }}
         {{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}
         {{ inertia_head }}
     </head>
-    <body class="bg-[#f3efe3] text-[#171915] antialiased">
+    <body class="bg-[#090b0f] text-[#eef1f4] antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
         {{ inertia }}
     </body>
 </html>
