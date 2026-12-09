@@ -31,14 +31,14 @@ export default function Welcome({ products, posts }: WelcomeProps) {
 
     return (
         <PublicLayout>
-            <Head title="VexCoreAI — VexView & Self-Hosted Infrastructure" />
+            <Head title="VexCore: AI-Assisted Network Tools" />
 
             {/* Hero */}
             <section className="border-b border-[#1e2633]">
                 <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 lg:grid-cols-12 lg:items-center lg:py-28">
                     <div className="lg:col-span-7">
                         <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                            <WordReveal text="Network topology and infrastructure, engineered in the open." />
+                            <WordReveal text="Network tools built with AI, starting with VexView." />
                         </h1>
 
                         <motion.p
@@ -47,9 +47,9 @@ export default function Welcome({ products, posts }: WelcomeProps) {
                             transition={{ duration: 0.4, delay: 0.2 }}
                             className="mt-6 max-w-2xl text-base leading-relaxed text-[#8b95a5] sm:text-lg"
                         >
-                            VexCoreAI builds self-hosted observability and RouterOS topology tooling—anchored by{' '}
-                            <span className="font-medium text-cyan-300">VexView</span> and backed by Rust services,
-                            Proxmox VE, and Cloudflare Tunnel.
+                            VexCore builds practical networking software assisted by AI. Our first release,{' '}
+                            <span className="font-medium text-cyan-300">VexView</span>, maps MikroTik and RouterOS
+                            topologies from live neighbor and interface data.
                         </motion.p>
 
                         <motion.div
@@ -65,7 +65,7 @@ export default function Welcome({ products, posts }: WelcomeProps) {
                             </a>
                             <a href="#contact">
                                 <GlassShimmerButton type="button" variant="glass">
-                                    <span>Contact Engineering</span>
+                                    <span>Contact Us</span>
                                 </GlassShimmerButton>
                             </a>
                         </motion.div>
@@ -83,7 +83,7 @@ export default function Welcome({ products, posts }: WelcomeProps) {
                             </div>
 
                             <div className="flex items-center justify-between rounded-lg border border-[#1e2633] bg-[#090b0f] px-4 py-2.5 font-mono text-xs text-[#8b95a5]">
-                                <span>RouterOS · MNDP · LLDP</span>
+                                <span>RouterOS, MNDP, LLDP</span>
                                 <span className="text-cyan-400">Click folder</span>
                             </div>
                         </ParticleCard>
@@ -97,10 +97,10 @@ export default function Welcome({ products, posts }: WelcomeProps) {
                     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                         <div>
                             <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                                Featured Release: VexView
+                                First Release: VexView
                             </h2>
                             <p className="mt-2 max-w-xl text-sm text-[#8b95a5]">
-                                Our first public product for real-time MikroTik and RouterOS network topology mapping.
+                                A network topology dashboard for MikroTik and RouterOS routers.
                             </p>
                         </div>
                     </div>
@@ -226,12 +226,12 @@ export default function Welcome({ products, posts }: WelcomeProps) {
                             Start a technical inquiry
                         </h2>
                         <p className="mt-4 text-sm leading-relaxed text-[#8b95a5]">
-                            Interested in VexView deployment, RouterOS topology integration, or custom infrastructure
-                            tooling? Send a message directly to our operator inbox.
+                            Questions about VexView deployment, RouterOS topology mapping, or upcoming VexCore network
+                            tools? Send a note directly to our team.
                         </p>
                         <div className="mt-6 flex items-center gap-2 font-mono text-xs text-[#8b95a5]">
                             <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                            <span>Stored in VexCoreAI SQLite · Rate-limited endpoint</span>
+                            <span>Rate-limited endpoint. Messages go straight to the VexCore inbox.</span>
                         </div>
                     </div>
 

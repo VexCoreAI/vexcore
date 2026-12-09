@@ -50,7 +50,7 @@ async fn seed_products(console: &mut Console) -> laravel::Result<()> {
         slug: "vexview",
         name: "VexView",
         tagline: "MikroTik & RouterOS network topology dashboard.",
-        description: "Interactive network topology visualization, interface telemetry, and RouterOS inventory mapping rebranded for the VexCoreAI ecosystem.",
+        description: "Interactive network topology visualization, interface telemetry, and RouterOS inventory mapping built for VexCore.",
         status: "active",
         category: "networking",
         repo_url: Some("https://github.com/aderamdani/CoreView"),
@@ -103,9 +103,9 @@ async fn seed_posts(console: &mut Console) -> laravel::Result<()> {
     create!(Post {
         user_id: None::<u64>,
         slug: "vexcore-platform-reboot",
-        title: "VexCoreAI Platform Reboot & Cloudflare Tunnel Cutover",
-        summary: "Migrated vexcore.ai.id to self-hosted Laravel for Rust behind Cloudflare Tunnel and launched the new VexCoreAI engineering hub.",
-        body: "VexCoreAI now runs natively on our homelab Docker host using Laravel for Rust, Inertia v3, React, and SQLite. Public traffic is routed through the vexlab Cloudflare Tunnel, laying the foundation for VexView and our internal operations portal.",
+        title: "VexCore Launch and VexView Showcase",
+        summary: "Launched the VexCore platform and published VexView as our first AI-assisted network topology tool for MikroTik and RouterOS.",
+        body: "VexCore now hosts our AI-assisted network tooling suite. VexView is the first release, providing RouterOS topology mapping, neighbor discovery, and live interface visibility.",
         tag: "release",
         published_at: Some(laravel::now()),
     })

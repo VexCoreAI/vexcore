@@ -19,7 +19,7 @@ export function PublicLayout({ children }: PublicLayoutProps) {
                         <span className="flex h-8 w-8 items-center justify-center rounded-md border border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
                             <Terminal className="h-4 w-4" />
                         </span>
-                        <span className="font-mono tracking-wider uppercase">VexCoreAI</span>
+                        <span className="font-mono tracking-wider uppercase">VexCore</span>
                     </Link>
 
                     <nav className="hidden items-center gap-7 text-sm text-[#8b95a5] sm:flex">
@@ -51,7 +51,7 @@ export function PublicLayout({ children }: PublicLayoutProps) {
 
             <footer className="border-t border-[#1e2633] bg-[#090b0f]">
                 <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 py-8 text-xs text-[#8b95a5] sm:flex-row sm:items-center">
-                    <p className="font-mono">VEXCORE.AI.ID // SELF-HOSTED SYSTEMS &amp; NETWORK TOOLING</p>
+                    <p className="font-mono">VEXCORE // AI-ASSISTED NETWORK TOOLS</p>
                     <div className="flex items-center gap-5 font-mono">
                         <a
                             href="https://github.com/VexCoreAI"
