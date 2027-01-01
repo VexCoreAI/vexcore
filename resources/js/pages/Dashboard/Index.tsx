@@ -68,10 +68,7 @@ export default function Dashboard({ stats, products, services, inquiries }: Dash
                     {cards.map((card) => {
                         const Icon = card.icon;
                         return (
-                            <div
-                                key={card.label}
-                                className="rounded-xl border border-[#1e2633] bg-[#0f131a] p-5"
-                            >
+                            <div key={card.label} className="rounded-xl border border-[#1e2633] bg-[#0f131a] p-5">
                                 <div className="flex items-center justify-between">
                                     <span className="font-mono text-xs text-[#8b95a5]">{card.label}</span>
                                     <Icon className={`h-4 w-4 ${card.color}`} />

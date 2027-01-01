@@ -39,10 +39,7 @@ export default function Login() {
                                 </div>
 
                                 <div>
-                                    <label
-                                        htmlFor="password"
-                                        className="mb-1.5 block font-mono text-xs text-[#8b95a5]"
-                                    >
+                                    <label htmlFor="password" className="mb-1.5 block font-mono text-xs text-[#8b95a5]">
                                         Password
                                     </label>
                                     <input
@@ -53,9 +50,7 @@ export default function Login() {
                                         autoComplete="current-password"
                                         className="w-full rounded-md border border-[#1e2633] bg-[#090b0f] px-3.5 py-2 text-sm text-white placeholder-[#4b5563] focus:border-cyan-400 focus:outline-none"
                                     />
-                                    {errors.password && (
-                                        <p className="mt-1 text-xs text-rose-400">{errors.password}</p>
-                                    )}
+                                    {errors.password && <p className="mt-1 text-xs text-rose-400">{errors.password}</p>}
                                 </div>
 
                                 <label className="flex items-center gap-2 text-xs text-[#8b95a5]">

@@ -35,6 +35,19 @@ async fn admin_can_sign_in_view_dashboard_and_sign_out(app: Application) {
 }
 
 #[laravel::test]
+async fn non_admin_users_are_forbidden_from_dashboard(app: Application) {
+    let user = User::factory().create().await.unwrap();
+
+    let login = app
+        .post("/login")
+        .form([("email", user.email.as_str()), ("password", "password")])
+        .await;
+    login.assert_redirect_to("/dashboard");
+
+    app.get("/dashboard").with_cookies_from(&login).await.assert_forbidden();
+}
+
+#[laravel::test]
 async fn invalid_credentials_return_validation_error(app: Application) {
     let user = User::factory().admin().create().await.unwrap();
 

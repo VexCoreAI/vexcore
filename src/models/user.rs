@@ -1,4 +1,4 @@
-use laravel::auth::{Authenticatable, RememberToken};
+use laravel::auth::{Authenticatable, RememberToken, policy};
 use laravel::hash::PasswordHash;
 use laravel::model::{Faker, IntoCreate, create, factory, model};
 use laravel::time::Timestamp;
@@ -23,6 +23,15 @@ pub struct User {
 impl User {
     pub fn is_admin(&self) -> bool {
         self.role == "admin"
+    }
+}
+
+pub struct AdminPolicy;
+
+#[policy]
+impl AdminPolicy {
+    pub fn view_dashboard(user: &User) -> bool {
+        user.is_admin()
     }
 }
 

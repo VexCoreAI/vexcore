@@ -9,9 +9,6 @@ pub async fn seed(
     /// Admin email to create if it does not exist.
     #[arg(long)]
     email: Option<String>,
-    /// Admin password to assign when creating the admin user.
-    #[arg(long)]
-    password: Option<String>,
     /// Admin display name.
     #[arg(long, default_value = "VexCore Admin")]
     name: String,
@@ -21,9 +18,21 @@ pub async fn seed(
     seed_posts(console).await?;
     seed_services(console).await?;
 
-    if let (Some(email), Some(password)) = (email, password) {
+    if let Some(email) = email {
         let existing = User::query().filter(User::email.eq(&email)).first().await?;
         if existing.is_none() {
+            let password = console
+                .password("Admin password")
+                .required(true)
+                .validate(|password: &String| {
+                    if password.len() >= 12 {
+                        Ok(())
+                    } else {
+                        Err("Use at least 12 characters.")
+                    }
+                })
+                .await?;
+
             create!(User {
                 name: &name,
                 email: &email,
@@ -121,12 +130,54 @@ async fn seed_services(console: &mut Console) -> laravel::Result<()> {
     }
 
     let entries = [
-        ("vexcore", "VexCoreAI", "docker", "http://100.64.1.100:4180", Some("https://vexcore.ai.id"), "platform"),
-        ("vexos", "VexOS", "docker", "http://100.64.1.100:4179", Some("https://os.vexcore.ai.id"), "operations"),
-        ("hermes", "Hermes Agent", "hermes", "http://100.64.2.101:9119", Some("https://hm.vexcore.ai.id"), "agents"),
-        ("openclaw", "OpenClaw", "openclaw", "http://100.64.2.102:18789", Some("https://oc.vexcore.ai.id"), "agents"),
-        ("9router", "9Router Gateway", "docker", "http://100.64.1.100:20128", Some("https://gw.vexcore.ai.id"), "gateway"),
-        ("pmm", "ProxMenux Monitor", "pve", "http://100.64.0.1:8008", Some("https://pmm.vexcore.ai.id"), "monitoring"),
+        (
+            "vexcore",
+            "VexCoreAI",
+            "docker",
+            "http://100.64.1.100:4180",
+            Some("https://vexcore.ai.id"),
+            "platform",
+        ),
+        (
+            "vexos",
+            "VexOS",
+            "docker",
+            "http://100.64.1.100:4179",
+            Some("https://os.vexcore.ai.id"),
+            "operations",
+        ),
+        (
+            "hermes",
+            "Hermes Agent",
+            "hermes",
+            "http://100.64.2.101:9119",
+            Some("https://hm.vexcore.ai.id"),
+            "agents",
+        ),
+        (
+            "openclaw",
+            "OpenClaw",
+            "openclaw",
+            "http://100.64.2.102:18789",
+            Some("https://oc.vexcore.ai.id"),
+            "agents",
+        ),
+        (
+            "9router",
+            "9Router Gateway",
+            "docker",
+            "http://100.64.1.100:20128",
+            Some("https://gw.vexcore.ai.id"),
+            "gateway",
+        ),
+        (
+            "pmm",
+            "ProxMenux Monitor",
+            "pve",
+            "http://100.64.0.1:8008",
+            Some("https://pmm.vexcore.ai.id"),
+            "monitoring",
+        ),
     ];
 
     for (slug, name, host, endpoint_url, public_url, category) in entries {

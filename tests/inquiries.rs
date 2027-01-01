@@ -30,7 +30,12 @@ async fn visitors_can_submit_an_inquiry(app: Application) {
 async fn inquiry_submission_requires_valid_fields(app: Application) {
     let response = app
         .post("/inquiries")
-        .form([("name", ""), ("email", "not-an-email"), ("subject", ""), ("message", "")])
+        .form([
+            ("name", ""),
+            ("email", "not-an-email"),
+            ("subject", ""),
+            ("message", ""),
+        ])
         .await;
 
     response.assert_invalid(&["name", "email", "subject", "message"]);

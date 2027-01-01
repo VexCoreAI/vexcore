@@ -10,4 +10,4 @@ pub use inquiry::{Inquiry, InquiryFactory, InquiryPolicy};
 pub use post::{Post, PostFactory, PostPolicy};
 pub use product::{Product, ProductFactory, ProductPolicy};
 pub use service::{Service, ServiceFactory, ServicePolicy};
-pub use user::{User, UserFactory};
+pub use user::{AdminPolicy, User, UserFactory};

@@ -28,6 +28,9 @@ COPY --from=frontend-builder /app/public /app/public
 COPY resources/views /app/resources/views
 
 RUN mkdir -p /app/database /app/storage/app /app/storage/logs
+RUN groupadd --gid 1000 vexcore \
+    && useradd --uid 1000 --gid 1000 --home-dir /app --no-create-home --shell /usr/sbin/nologin vexcore \
+    && chown -R vexcore:vexcore /app
 
 ENV APP_NAME=VexCoreAI \
     APP_ENV=production \
@@ -36,7 +39,11 @@ ENV APP_NAME=VexCoreAI \
     LOG_CHANNEL=stderr \
     LOG_LEVEL=info \
     DB_CONNECTION=sqlite \
-    DB_DATABASE=/app/database/database.sqlite
+    DB_DATABASE=/app/database/database.sqlite \
+    SESSION_DRIVER=database \
+    CACHE_STORE=database
+
+USER vexcore
 
 EXPOSE 8000
 

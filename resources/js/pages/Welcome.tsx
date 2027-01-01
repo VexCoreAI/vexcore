@@ -59,12 +59,12 @@ export default function Welcome({ products, posts }: WelcomeProps) {
                             className="mt-9 flex flex-wrap items-center gap-4"
                         >
                             <a href="#products">
-                                <GlassShimmerButton type="button" variant="primary">
+                                <GlassShimmerButton as="span" variant="primary">
                                     <span>Explore VexView</span>
                                 </GlassShimmerButton>
                             </a>
                             <a href="#contact">
-                                <GlassShimmerButton type="button" variant="glass">
+                                <GlassShimmerButton as="span" variant="glass">
                                     <span>Contact Us</span>
                                 </GlassShimmerButton>
                             </a>
@@ -123,9 +123,7 @@ export default function Welcome({ products, posts }: WelcomeProps) {
                                         {vexview.name}
                                     </h3>
                                     <p className="mt-2 text-base font-medium text-cyan-200/90">{vexview.tagline}</p>
-                                    <p className="mt-4 text-sm leading-relaxed text-[#8b95a5]">
-                                        {vexview.description}
-                                    </p>
+                                    <p className="mt-4 text-sm leading-relaxed text-[#8b95a5]">{vexview.description}</p>
 
                                     {vexview.stack && (
                                         <div className="mt-6 flex flex-wrap gap-2">
@@ -147,14 +145,14 @@ export default function Welcome({ products, posts }: WelcomeProps) {
 
                                 <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-[#1e2633] pt-5">
                                     <Link href={`/products/${vexview.slug}`}>
-                                        <GlassShimmerButton type="button" variant="primary">
+                                        <GlassShimmerButton as="span" variant="primary">
                                             <span>Inspect Specs</span>
                                             <ArrowRight className="h-4 w-4" />
                                         </GlassShimmerButton>
                                     </Link>
                                     {vexview.repo_url && (
                                         <a href={vexview.repo_url} target="_blank" rel="noreferrer">
-                                            <GlassShimmerButton type="button" variant="glass">
+                                            <GlassShimmerButton as="span" variant="glass">
                                                 <span>Repository</span>
                                                 <ExternalLink className="h-3.5 w-3.5" />
                                             </GlassShimmerButton>
@@ -195,9 +193,7 @@ export default function Welcome({ products, posts }: WelcomeProps) {
 
                     <div className="mt-8 divide-y divide-[#1e2633] rounded-xl border border-[#1e2633] bg-[#090b0f]">
                         {posts.length === 0 ? (
-                            <p className="p-6 font-mono text-xs text-[#8b95a5]">
-                                No published release notes yet.
-                            </p>
+                            <p className="p-6 font-mono text-xs text-[#8b95a5]">No published release notes yet.</p>
                         ) : (
                             posts.map((post) => (
                                 <article key={post.id} className="p-6">

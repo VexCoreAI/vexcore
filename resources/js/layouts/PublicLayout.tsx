@@ -15,14 +15,17 @@ export function PublicLayout({ children }: PublicLayoutProps) {
         <div className="min-h-screen bg-[#090b0f] text-[#eef1f4] flex flex-col">
             <header className="sticky top-0 z-40 border-b border-[#1e2633] bg-[#090b0f]">
                 <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-                    <Link href="/" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white">
+                    <Link
+                        href="/"
+                        className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white"
+                    >
                         <span className="flex h-8 w-8 items-center justify-center rounded-md border border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
                             <Terminal className="h-4 w-4" />
                         </span>
                         <span className="font-mono tracking-wider uppercase">VexCore</span>
                     </Link>
 
-                    <nav className="hidden items-center gap-7 text-sm text-[#8b95a5] sm:flex">
+                    <nav aria-label="Primary" className="hidden items-center gap-7 text-sm text-[#8b95a5] sm:flex">
                         <Link href="/#products" className="transition-colors hover:text-white">
                             Products
                         </Link>
@@ -45,6 +48,19 @@ export function PublicLayout({ children }: PublicLayoutProps) {
                         </div>
                     )}
                 </div>
+                <nav aria-label="Primary" className="border-t border-[#1e2633] px-6 py-2 sm:hidden">
+                    <div className="mx-auto flex max-w-6xl items-center justify-between text-xs text-[#8b95a5]">
+                        <Link href="/#products" className="transition-colors hover:text-white">
+                            Products
+                        </Link>
+                        <Link href="/#changelog" className="transition-colors hover:text-white">
+                            Changelog
+                        </Link>
+                        <Link href="/#contact" className="transition-colors hover:text-white">
+                            Contact
+                        </Link>
+                    </div>
+                </nav>
             </header>
 
             <main className="flex-1">{children}</main>

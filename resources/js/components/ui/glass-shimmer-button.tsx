@@ -7,18 +7,21 @@ import { cn } from '@/lib/utils';
 interface GlassShimmerButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     children: React.ReactNode;
     variant?: 'primary' | 'glass';
+    as?: 'button' | 'span';
 }
 
 export function GlassShimmerButton({
     children,
     className,
     variant = 'primary',
+    as = 'button',
     ...props
 }: GlassShimmerButtonProps) {
     const shouldReduceMotion = useReducedMotion();
+    const MotionComponent = as === 'span' ? motion.span : motion.button;
 
     return (
-        <motion.button
+        <MotionComponent
             whileHover={shouldReduceMotion ? undefined : { y: -1 }}
             whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 450, damping: 28 }}
@@ -29,7 +32,7 @@ export function GlassShimmerButton({
                     : 'border border-white/15 bg-white/[0.04] text-[#eef1f4] backdrop-blur-md hover:border-cyan-400/40 hover:bg-white/[0.08]',
                 className,
             )}
-            {...(props as React.ComponentProps<typeof motion.button>)}
+            {...(props as React.ComponentProps<typeof MotionComponent>)}
         >
             {!shouldReduceMotion && (
                 <span
@@ -38,6 +41,6 @@ export function GlassShimmerButton({
                 />
             )}
             <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
-        </motion.button>
+        </MotionComponent>
     );
 }
