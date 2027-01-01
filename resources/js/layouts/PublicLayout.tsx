@@ -8,16 +8,22 @@ interface PublicLayoutProps {
 
 function PrimaryLinks({ className = '' }: { className?: string }) {
     return (
-        <nav aria-label="Primary" className={className}>
+        <nav aria-label="Primary navigation" className={`flex items-center gap-4 text-sm sm:gap-6 ${className}`}>
             <Link
-                href="/#projects"
-                className="inline-flex min-h-11 items-center text-[#d5e0d9] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f47855]"
+                href="/#vexview"
+                className="inline-flex min-h-11 items-center text-[#4c5265] transition-colors hover:text-[#5548e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5548e8]"
             >
-                Projects
+                VexView
+            </Link>
+            <Link
+                href="/#vexlog"
+                className="inline-flex min-h-11 items-center text-[#4c5265] transition-colors hover:text-[#5548e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5548e8]"
+            >
+                VexLog
             </Link>
             <Link
                 href="/#contact"
-                className="inline-flex min-h-11 items-center text-[#d5e0d9] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f47855]"
+                className="inline-flex min-h-11 items-center text-[#4c5265] transition-colors hover:text-[#5548e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5548e8]"
             >
                 Contact
             </Link>
@@ -30,23 +36,22 @@ export function PublicLayout({ children }: PublicLayoutProps) {
     const user = auth?.user ?? null;
 
     return (
-        <div className="flex min-h-screen flex-col bg-[#f4f6f2] text-[#172522]">
-            <header className="bg-[#132321] text-white">
-                <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 border-b border-[#52645b] px-6">
+        <div className="flex min-h-screen flex-col bg-[#f7f8fb] text-[#191b2a]">
+            <header className="border-b border-[#d9dce6] bg-[#f7f8fb]">
+                <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-5 px-5 sm:px-8">
                     <Link
                         href="/"
-                        className="inline-flex min-h-16 flex-col justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f47855]"
+                        className="inline-flex min-h-16 items-center text-base font-semibold tracking-[-0.03em] text-[#191b2a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5548e8]"
                     >
-                        <span className="text-sm font-bold tracking-[0.12em]">VEXCORE</span>
-                        <span className="mt-0.5 text-xs text-[#b8c8be]">RouterOS software</span>
+                        VexCore
                     </Link>
 
-                    <div className="flex items-center gap-5 sm:gap-7">
-                        <PrimaryLinks className="flex items-center gap-4 text-sm sm:gap-7" />
+                    <div className="flex items-center gap-4 sm:gap-7">
+                        <PrimaryLinks />
                         {user && (
                             <Link
                                 href="/dashboard"
-                                className="inline-flex min-h-11 items-center border-l border-[#52645b] pl-5 text-sm font-medium text-white transition-colors hover:text-[#f47855] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f47855]"
+                                className="inline-flex min-h-11 items-center border-l border-[#d9dce6] pl-4 text-sm font-medium text-[#282c3d] transition-colors hover:text-[#5548e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5548e8]"
                             >
                                 Portal
                             </Link>
@@ -57,14 +62,14 @@ export function PublicLayout({ children }: PublicLayoutProps) {
 
             <main className="flex-1">{children}</main>
 
-            <footer className="bg-[#132321] text-[#d5e0d9]">
-                <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-5 text-sm sm:flex-row sm:items-center sm:justify-between">
-                    <p>VexCoreAI · Software for MikroTik / RouterOS</p>
+            <footer className="border-t border-[#d9dce6] bg-[#f7f8fb]">
+                <div className="mx-auto flex max-w-[1280px] flex-col gap-2 px-5 py-3 text-sm text-[#5d6373] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+                    <p>VexCore · RouterOS tools</p>
                     <a
                         href="https://github.com/VexCoreAI"
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex min-h-11 items-center font-medium text-white underline decoration-[#879b8f] underline-offset-4 transition-colors hover:text-[#f47855] hover:decoration-[#f47855] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f47855]"
+                        className="inline-flex min-h-11 items-center font-medium text-[#4c5265] underline decoration-[#b8bdcb] underline-offset-4 transition-colors hover:text-[#5548e8] hover:decoration-[#5548e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5548e8]"
                     >
                         GitHub
                     </a>

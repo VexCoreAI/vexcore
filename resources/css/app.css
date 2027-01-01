@@ -16,13 +16,13 @@
 @layer base {
     :root {
         color-scheme: light;
-        --bg-canvas: #f4f6f2;
-        --bg-surface: #e8eeea;
+        --bg-canvas: #f7f8fb;
+        --bg-surface: #eef0f6;
         --bg-elevated: #ffffff;
-        --border-subtle: #c8d1cb;
-        --text-primary: #172522;
-        --text-muted: #53645d;
-        --accent: #bd4a2f;
+        --border-subtle: #d9dce6;
+        --text-primary: #191b2a;
+        --text-muted: #4c5265;
+        --accent: #5548e8;
     }
 
     html {

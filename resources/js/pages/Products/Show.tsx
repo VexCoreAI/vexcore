@@ -1,5 +1,4 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { PublicLayout } from '../../layouts/PublicLayout';
 import type { Product } from '../../types';
 
@@ -19,61 +18,49 @@ export default function ProductShow({ product }: ProductShowProps) {
         <PublicLayout>
             <Head title={`${product.name} | VexCore`} />
 
-            <section className="mx-auto max-w-7xl px-6 py-12 sm:py-16">
+            <section className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 sm:py-14">
                 <Link
-                    href="/#projects"
-                    className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#465851] transition-colors hover:text-[#bd4a2f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bd4a2f]"
+                    href="/"
+                    className="inline-flex min-h-11 items-center text-sm font-medium text-[#4c5265] underline decoration-[#c7c3f5] underline-offset-4 transition-colors hover:text-[#5548e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5548e8]"
                 >
-                    <ArrowLeft aria-hidden="true" size={16} />
-                    Back to projects
+                    Back
                 </Link>
 
-                <article className="mt-8 grid gap-10 border-y border-[#c8d1cb] py-8 sm:py-12 lg:grid-cols-12 lg:gap-12">
-                    <div className="lg:col-span-8">
-                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#bd4a2f]">
-                            {product.category}
+                <article className="mt-8 border-t border-[#d9dce6] pt-8">
+                    <p className="text-sm text-[#5d6373]">{product.category}</p>
+                    <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-[-0.04em] text-[#191b2a] sm:text-5xl">
+                        {product.name}
+                    </h1>
+                    <p className="mt-4 max-w-2xl text-base leading-7 text-[#4c5265]">{product.tagline}</p>
+                    <p className="mt-6 max-w-2xl text-sm leading-7 text-[#4c5265]">{product.description}</p>
+
+                    {stackItems.length > 0 && (
+                        <p className="mt-6 text-sm text-[#5d6373]">
+                            <span className="font-medium text-[#282c3d]">Built with:</span> {stackItems.join(', ')}
                         </p>
-                        <h1 className="mt-4 text-5xl font-semibold leading-[1.02] tracking-[-0.06em] text-[#172522] sm:text-7xl">
-                            {product.name}
-                        </h1>
-                        <p className="mt-5 max-w-3xl text-xl leading-8 text-[#3d514a]">{product.tagline}</p>
-                        <p className="mt-7 max-w-3xl text-base leading-7 text-[#53645d]">{product.description}</p>
-                    </div>
+                    )}
 
-                    <div className="flex flex-col justify-end gap-7 border-t border-[#d6ded9] pt-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-                        {stackItems.length > 0 && (
-                            <dl>
-                                <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[#61726b]">
-                                    Built with
-                                </dt>
-                                <dd className="mt-2 text-sm leading-6 text-[#20332e]">{stackItems.join(' · ')}</dd>
-                            </dl>
+                    <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                        {product.repo_url && (
+                            <a
+                                href={product.repo_url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex min-h-11 items-center font-medium text-[#29254f] underline decoration-[#c7c3f5] underline-offset-4 transition-colors hover:text-[#5548e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5548e8]"
+                            >
+                                Source code
+                            </a>
                         )}
-
-                        <div className="flex flex-wrap gap-x-6 gap-y-3">
-                            {product.repo_url && (
-                                <a
-                                    href={product.repo_url}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="inline-flex min-h-11 items-center gap-2 border-b border-[#bd4a2f] text-sm font-semibold text-[#172522] transition-colors hover:text-[#bd4a2f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#bd4a2f]"
-                                >
-                                    Source code
-                                    <ArrowUpRight aria-hidden="true" size={15} />
-                                </a>
-                            )}
-                            {product.demo_url && (
-                                <a
-                                    href={product.demo_url}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="inline-flex min-h-11 items-center gap-2 border-b border-[#9caea5] text-sm font-medium text-[#465851] transition-colors hover:border-[#bd4a2f] hover:text-[#bd4a2f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#bd4a2f]"
-                                >
-                                    Open live app
-                                    <ArrowUpRight aria-hidden="true" size={15} />
-                                </a>
-                            )}
-                        </div>
+                        {product.demo_url && (
+                            <a
+                                href={product.demo_url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex min-h-11 items-center font-medium text-[#5548e8] underline decoration-[#c7c3f5] underline-offset-4 transition-colors hover:text-[#3f36c9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5548e8]"
+                            >
+                                Open live app
+                            </a>
+                        )}
                     </div>
                 </article>
             </section>
