@@ -1,194 +1,221 @@
 import { Form, Head, Link, usePage } from '@inertiajs/react';
-import { VexViewTopology } from '@/components/ui/vexview-topology';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { PublicLayout } from '../layouts/PublicLayout';
-import type { Post, Product, SharedProps } from '../types';
+import type { Product, SharedProps } from '../types';
 
 interface WelcomeProps {
     products: Product[];
-    posts: Post[];
 }
 
-export default function Welcome({ products, posts }: WelcomeProps) {
+const projects = [
+    {
+        slug: 'vexview',
+        name: 'VexView',
+        role: 'Configuration reader',
+        description:
+            'Open a MikroTik RouterOS export as grouped configuration data. Parsing runs in the browser, so the export stays on the device.',
+        facts: [
+            ['Input', '.rsc or .txt export'],
+            ['Parser', 'Runs in the browser; the export is not sent to a server'],
+            ['Dashboard', 'Overview, interfaces, IP and services, firewall, VPN, QoS, system'],
+            ['Tools', 'Mind map and configuration comparison'],
+        ],
+    },
+    {
+        slug: 'vexlog',
+        name: 'VexLog',
+        role: 'Syslog and configuration audit',
+        description:
+            'Receive MikroTik syslog, inspect configuration changes, and forward selected alerts to connected services.',
+        facts: [
+            ['Receiver', 'UDP and TCP syslog on port 5514'],
+            ['Audit', 'Login sessions and old-to-new configuration diffs'],
+            ['Relay', 'WAHA, Zabbix Trapper, and ASA Gateway webhook'],
+        ],
+    },
+] as const;
+
+export default function Welcome({ products }: WelcomeProps) {
     const { status } = usePage<SharedProps>().props;
-    const vexview = products.find((product) => product.slug === 'vexview') ?? null;
 
     return (
         <PublicLayout>
-            <Head title="VexView | RouterOS network topology">
+            <Head title="VexCore | RouterOS tools">
                 <meta
                     name="description"
-                    content="VexView maps MikroTik and RouterOS neighbor and interface data into a network topology you can inspect."
+                    content="VexView reads MikroTik RouterOS exports. VexLog collects syslog and audits configuration changes."
                 />
             </Head>
 
-            <section className="border-b border-[#d3ccbc]">
-                <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-14 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
-                    <div className="lg:col-span-6">
-                        <h1 className="font-serif text-[clamp(3.1rem,5vw,4.25rem)] leading-[0.98] tracking-[-0.045em] text-[#171915]">
-                            <span className="block">See how your</span>
-                            <span className="block">MikroTik network</span>
-                            <span className="block text-[#a5331d]">connects.</span>
+            <section className="bg-[#132321] text-[#f4f6f2]">
+                <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 sm:py-20 lg:grid-cols-12 lg:items-end lg:gap-10 lg:py-24">
+                    <div className="lg:col-span-8">
+                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#c9d8ce]">
+                            Network software · MikroTik / RouterOS
+                        </p>
+                        <h1 className="mt-6 max-w-4xl text-[clamp(2rem,5vw,4rem)] font-semibold leading-[0.98] tracking-[-0.065em]">
+                            Read RouterOS exports.
+                            <span className="block text-[#f47855]">Track router changes.</span>
                         </h1>
-
-                        <p className="mt-7 max-w-xl text-base leading-7 text-[#4f544e] sm:text-lg sm:leading-8">
-                            VexView maps RouterOS neighbor discovery and interface data into a topology you can inspect.
+                        <p className="mt-7 max-w-2xl text-base leading-7 text-[#d0dbd4] sm:text-lg sm:leading-8">
+                            VexView reads exported configurations. VexLog receives RouterOS syslog and records
+                            configuration changes.
                         </p>
-
-                        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                            <Link
-                                href="#products"
-                                className="inline-flex min-h-11 items-center justify-center bg-[#a5331d] px-5 text-sm font-semibold text-[#fffaf0] transition-colors hover:bg-[#812716] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a5331d]"
-                            >
-                                See what VexView maps
-                            </Link>
-                            {vexview?.repo_url && (
-                                <a
-                                    href={vexview.repo_url}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="inline-flex min-h-11 items-center text-sm font-medium text-[#171915] underline decoration-[#a5331d]/50 underline-offset-4 transition-colors hover:text-[#a5331d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a5331d]"
-                                >
-                                    View source
-                                </a>
-                            )}
-                        </div>
                     </div>
 
-                    <div className="lg:col-span-6">
-                        <VexViewTopology />
+                    <div className="border-t border-[#52645b] lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8">
+                        <p className="pb-3 pt-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#aebeb4] lg:pt-0">
+                            Projects
+                        </p>
+                        <a
+                            href="#vexview"
+                            className="group flex min-h-16 items-center justify-between gap-4 border-t border-[#52645b] py-3 text-sm text-[#f4f6f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f47855]"
+                        >
+                            <span>
+                                <span className="block font-semibold">VexView</span>
+                                <span className="mt-1 block text-xs text-[#b8c8be]">RouterOS export reader</span>
+                            </span>
+                            <ArrowDownRight
+                                aria-hidden="true"
+                                size={18}
+                                className="shrink-0 text-[#f47855] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                            />
+                        </a>
+                        <a
+                            href="#vexlog"
+                            className="group flex min-h-16 items-center justify-between gap-4 border-t border-[#52645b] py-3 text-sm text-[#f4f6f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f47855]"
+                        >
+                            <span>
+                                <span className="block font-semibold">VexLog</span>
+                                <span className="mt-1 block text-xs text-[#b8c8be]">Syslog and config audit</span>
+                            </span>
+                            <ArrowDownRight
+                                aria-hidden="true"
+                                size={18}
+                                className="shrink-0 text-[#f47855] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                            />
+                        </a>
                     </div>
                 </div>
             </section>
 
-            <section id="products" className="scroll-mt-20 border-b border-[#d3ccbc] bg-[#ebe6d9]">
-                <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:py-24">
-                    <div className="lg:col-span-5">
-                        <p className="font-mono text-xs text-[#a5331d]">01 / VexView</p>
-                        <h2 className="mt-4 max-w-md font-serif text-4xl leading-tight tracking-[-0.035em] text-[#171915] sm:text-5xl">
-                            Follow the path from neighbor to device.
+            <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-8">
+                <div className="mx-auto max-w-7xl px-6 pb-16 pt-12 sm:pb-20 sm:pt-16">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-b border-[#c8d1cb] pb-4">
+                        <h2
+                            id="projects-heading"
+                            className="text-xs font-semibold uppercase tracking-[0.16em] text-[#36514a]"
+                        >
+                            Projects
                         </h2>
-                        <p className="mt-5 max-w-lg text-sm leading-7 text-[#4f544e] sm:text-base">
-                            Keep discovered devices, their connections, and interface details in one readable view for
-                            MikroTik and RouterOS networks.
-                        </p>
-
-                        {vexview ? (
-                            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-                                <Link
-                                    href={`/products/${vexview.slug}`}
-                                    className="inline-flex min-h-11 items-center border-b border-[#a5331d] text-sm font-semibold text-[#171915] transition-colors hover:text-[#a5331d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a5331d]"
-                                >
-                                    Product details
-                                </Link>
-                                {vexview.repo_url && (
-                                    <a
-                                        href={vexview.repo_url}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="inline-flex min-h-11 items-center border-b border-[#a9a293] text-sm font-medium text-[#4f544e] transition-colors hover:border-[#a5331d] hover:text-[#a5331d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a5331d]"
-                                    >
-                                        Source repository
-                                    </a>
-                                )}
-                            </div>
-                        ) : (
-                            <p className="mt-7 border-l-2 border-[#a5331d] pl-4 text-sm leading-6 text-[#4f544e]">
-                                VexView is not in the product catalog yet. The team can add it from the operator portal.
-                            </p>
-                        )}
+                        <p className="text-sm text-[#53645d]">Tools for reading and operating RouterOS networks</p>
                     </div>
 
-                    <dl className="border-t border-[#c9c2b4] lg:col-span-7">
-                        <div className="grid gap-2 border-b border-[#c9c2b4] py-5 sm:grid-cols-[minmax(8rem,0.7fr)_1.3fr] sm:gap-6">
-                            <dt className="text-sm font-semibold text-[#171915]">Discovery</dt>
-                            <dd className="text-sm leading-6 text-[#4f544e]">
-                                Neighbor relationships from MNDP and LLDP.
-                            </dd>
-                        </div>
-                        <div className="grid gap-2 border-b border-[#c9c2b4] py-5 sm:grid-cols-[minmax(8rem,0.7fr)_1.3fr] sm:gap-6">
-                            <dt className="text-sm font-semibold text-[#171915]">Interfaces</dt>
-                            <dd className="text-sm leading-6 text-[#4f544e]">
-                                Port and interface telemetry alongside each device.
-                            </dd>
-                        </div>
-                        <div className="grid gap-2 border-b border-[#c9c2b4] py-5 sm:grid-cols-[minmax(8rem,0.7fr)_1.3fr] sm:gap-6">
-                            <dt className="text-sm font-semibold text-[#171915]">Inventory</dt>
-                            <dd className="text-sm leading-6 text-[#4f544e]">
-                                A RouterOS device map that stays connected to the topology.
-                            </dd>
-                        </div>
-                    </dl>
+                    <div>
+                        {projects.map((project) => {
+                            const product = products.find((item) => item.slug === project.slug);
+
+                            return (
+                                <article
+                                    key={project.slug}
+                                    id={project.slug}
+                                    aria-labelledby={`${project.slug}-heading`}
+                                    className="grid gap-8 border-b border-[#c8d1cb] py-10 sm:py-12 lg:grid-cols-12 lg:gap-10"
+                                >
+                                    <div className="lg:col-span-5">
+                                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#bd4a2f]">
+                                            {project.role}
+                                        </p>
+                                        <h3
+                                            id={`${project.slug}-heading`}
+                                            className="mt-3 text-4xl font-semibold tracking-[-0.055em] text-[#172522] sm:text-5xl"
+                                        >
+                                            {product?.name ?? project.name}
+                                        </h3>
+                                        <p className="mt-4 max-w-xl text-base leading-7 text-[#3d514a]">
+                                            {product?.tagline ?? project.description}
+                                        </p>
+                                        <p className="mt-3 max-w-xl text-sm leading-6 text-[#586861]">
+                                            {product?.description ?? project.description}
+                                        </p>
+
+                                        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                                            {product && (
+                                                <Link
+                                                    href={`/products/${product.slug}`}
+                                                    className="inline-flex min-h-11 items-center gap-2 border-b border-[#bd4a2f] text-sm font-semibold text-[#172522] transition-colors hover:text-[#bd4a2f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#bd4a2f]"
+                                                >
+                                                    Project details
+                                                    <ArrowUpRight aria-hidden="true" size={15} />
+                                                </Link>
+                                            )}
+                                            {product?.repo_url && (
+                                                <a
+                                                    href={product.repo_url}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    className="inline-flex min-h-11 items-center gap-2 border-b border-[#9caea5] text-sm font-medium text-[#465851] transition-colors hover:border-[#bd4a2f] hover:text-[#bd4a2f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#bd4a2f]"
+                                                >
+                                                    Source code
+                                                    <ArrowUpRight aria-hidden="true" size={15} />
+                                                </a>
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    <dl className="lg:col-span-7">
+                                        {project.facts.map(([label, value]) => (
+                                            <div
+                                                key={label}
+                                                className="grid gap-1 border-t border-[#d6ded9] py-3 sm:grid-cols-[8rem_1fr] sm:gap-6"
+                                            >
+                                                <dt className="text-xs font-semibold uppercase tracking-[0.08em] text-[#61726b]">
+                                                    {label}
+                                                </dt>
+                                                <dd className="text-sm leading-6 text-[#20332e]">{value}</dd>
+                                            </div>
+                                        ))}
+                                    </dl>
+                                </article>
+                            );
+                        })}
+                    </div>
                 </div>
             </section>
 
-            <section id="changelog" className="scroll-mt-20 border-b border-[#d3ccbc]">
-                <div className="mx-auto grid max-w-6xl gap-8 px-6 py-16 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:py-24">
+            <section id="contact" aria-labelledby="contact-heading" className="border-t border-[#c8d1cb] bg-[#e8eeea]">
+                <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:py-16 lg:grid-cols-12 lg:gap-12">
                     <div className="lg:col-span-4">
-                        <p className="font-mono text-xs text-[#a5331d]">02 / Release notes</p>
-                        <h2 className="mt-4 font-serif text-4xl leading-tight tracking-[-0.035em] text-[#171915] sm:text-5xl">
-                            What changed.
+                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#36514a]">Contact</p>
+                        <h2
+                            id="contact-heading"
+                            className="mt-4 max-w-md text-3xl font-semibold tracking-[-0.045em] text-[#172522] sm:text-4xl"
+                        >
+                            What are you working on?
                         </h2>
+                        <p className="mt-4 max-w-md text-sm leading-6 text-[#53645d]">
+                            Send a question about VexView, VexLog, or a RouterOS setup.
+                        </p>
                     </div>
 
                     <div className="lg:col-span-8">
-                        {posts.length === 0 ? (
-                            <p className="border-t border-[#c9c2b4] py-5 text-sm leading-6 text-[#4f544e]">
-                                No release notes have been published yet.
-                            </p>
-                        ) : (
-                            posts.map((post) => (
-                                <article
-                                    key={post.id}
-                                    className="grid gap-3 border-t border-[#c9c2b4] py-5 sm:grid-cols-[8rem_1fr] sm:gap-6"
-                                >
-                                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-[#5d625c]">
-                                        {post.published_at && <time>{post.published_at.slice(0, 10)}</time>}
-                                        <span className="text-[#a5331d]">{post.tag}</span>
-                                    </div>
-                                    <div>
-                                        <h3 className="text-base font-semibold leading-6 text-[#171915]">
-                                            {post.title}
-                                        </h3>
-                                        <p className="mt-1 text-sm leading-6 text-[#4f544e]">{post.summary}</p>
-                                    </div>
-                                </article>
-                            ))
-                        )}
-                    </div>
-                </div>
-            </section>
-
-            <section id="contact" className="scroll-mt-20 bg-[#ebe6d9]">
-                <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:py-24">
-                    <div className="lg:col-span-5">
-                        <p className="font-mono text-xs text-[#a5331d]">03 / Contact</p>
-                        <h2 className="mt-4 max-w-md font-serif text-4xl leading-tight tracking-[-0.035em] text-[#171915] sm:text-5xl">
-                            Talk through a RouterOS setup.
-                        </h2>
-                        <p className="mt-5 max-w-md text-sm leading-7 text-[#4f544e] sm:text-base">
-                            Questions about VexView or mapping a MikroTik network? Send a note with the setup you are
-                            working on.
-                        </p>
-                    </div>
-
-                    <div className="lg:col-span-7">
                         {typeof status === 'string' && status.length > 0 && (
                             <p
                                 role="status"
-                                className="mb-6 border-l-2 border-[#a5331d] bg-[#f3efe3] px-4 py-3 text-sm text-[#171915]"
+                                className="mb-5 border-l-2 border-[#bd4a2f] bg-white px-4 py-3 text-sm text-[#172522]"
                             >
                                 {status}
                             </p>
                         )}
 
-                        <Form action="/inquiries" method="post" resetOnSuccess className="space-y-5">
+                        <Form action="/inquiries" method="post" resetOnSuccess className="space-y-4">
                             {({ errors, processing }) => (
                                 <>
-                                    <div className="grid gap-5 sm:grid-cols-2">
+                                    <div className="grid gap-4 sm:grid-cols-2">
                                         <div>
                                             <label
                                                 htmlFor="name"
-                                                className="mb-2 block text-sm font-medium text-[#171915]"
+                                                className="mb-1.5 block text-sm font-medium text-[#20332e]"
                                             >
                                                 Name
                                             </label>
@@ -200,11 +227,10 @@ export default function Welcome({ products, posts }: WelcomeProps) {
                                                 autoComplete="name"
                                                 aria-invalid={Boolean(errors.name)}
                                                 aria-describedby={errors.name ? 'name-error' : undefined}
-                                                placeholder="Your name"
-                                                className="min-h-12 w-full border border-[#a9a293] bg-[#f7f4eb] px-3.5 text-sm text-[#171915] placeholder:text-[#62665f] focus:border-[#a5331d] focus:outline-2 focus:outline-offset-2 focus:outline-[#a5331d]"
+                                                className="min-h-12 w-full border border-[#b8c7be] bg-white px-3.5 text-sm text-[#172522] placeholder:text-[#64736c] focus:border-[#bd4a2f] focus:outline-2 focus:outline-offset-2 focus:outline-[#bd4a2f]"
                                             />
                                             {errors.name && (
-                                                <p id="name-error" role="alert" className="mt-2 text-sm text-[#812716]">
+                                                <p id="name-error" role="alert" className="mt-2 text-sm text-[#9c3423]">
                                                     {errors.name}
                                                 </p>
                                             )}
@@ -212,7 +238,7 @@ export default function Welcome({ products, posts }: WelcomeProps) {
                                         <div>
                                             <label
                                                 htmlFor="email"
-                                                className="mb-2 block text-sm font-medium text-[#171915]"
+                                                className="mb-1.5 block text-sm font-medium text-[#20332e]"
                                             >
                                                 Email
                                             </label>
@@ -224,14 +250,13 @@ export default function Welcome({ products, posts }: WelcomeProps) {
                                                 autoComplete="email"
                                                 aria-invalid={Boolean(errors.email)}
                                                 aria-describedby={errors.email ? 'email-error' : undefined}
-                                                placeholder="you@example.com"
-                                                className="min-h-12 w-full border border-[#a9a293] bg-[#f7f4eb] px-3.5 text-sm text-[#171915] placeholder:text-[#62665f] focus:border-[#a5331d] focus:outline-2 focus:outline-offset-2 focus:outline-[#a5331d]"
+                                                className="min-h-12 w-full border border-[#b8c7be] bg-white px-3.5 text-sm text-[#172522] placeholder:text-[#64736c] focus:border-[#bd4a2f] focus:outline-2 focus:outline-offset-2 focus:outline-[#bd4a2f]"
                                             />
                                             {errors.email && (
                                                 <p
                                                     id="email-error"
                                                     role="alert"
-                                                    className="mt-2 text-sm text-[#812716]"
+                                                    className="mt-2 text-sm text-[#9c3423]"
                                                 >
                                                     {errors.email}
                                                 </p>
@@ -242,7 +267,7 @@ export default function Welcome({ products, posts }: WelcomeProps) {
                                     <div>
                                         <label
                                             htmlFor="subject"
-                                            className="mb-2 block text-sm font-medium text-[#171915]"
+                                            className="mb-1.5 block text-sm font-medium text-[#20332e]"
                                         >
                                             Subject
                                         </label>
@@ -253,11 +278,10 @@ export default function Welcome({ products, posts }: WelcomeProps) {
                                             required
                                             aria-invalid={Boolean(errors.subject)}
                                             aria-describedby={errors.subject ? 'subject-error' : undefined}
-                                            placeholder="VexView, deployment, or network mapping"
-                                            className="min-h-12 w-full border border-[#a9a293] bg-[#f7f4eb] px-3.5 text-sm text-[#171915] placeholder:text-[#62665f] focus:border-[#a5331d] focus:outline-2 focus:outline-offset-2 focus:outline-[#a5331d]"
+                                            className="min-h-12 w-full border border-[#b8c7be] bg-white px-3.5 text-sm text-[#172522] placeholder:text-[#64736c] focus:border-[#bd4a2f] focus:outline-2 focus:outline-offset-2 focus:outline-[#bd4a2f]"
                                         />
                                         {errors.subject && (
-                                            <p id="subject-error" role="alert" className="mt-2 text-sm text-[#812716]">
+                                            <p id="subject-error" role="alert" className="mt-2 text-sm text-[#9c3423]">
                                                 {errors.subject}
                                             </p>
                                         )}
@@ -266,22 +290,21 @@ export default function Welcome({ products, posts }: WelcomeProps) {
                                     <div>
                                         <label
                                             htmlFor="message"
-                                            className="mb-2 block text-sm font-medium text-[#171915]"
+                                            className="mb-1.5 block text-sm font-medium text-[#20332e]"
                                         >
                                             Message
                                         </label>
                                         <textarea
                                             id="message"
                                             name="message"
-                                            rows={5}
+                                            rows={4}
                                             required
                                             aria-invalid={Boolean(errors.message)}
                                             aria-describedby={errors.message ? 'message-error' : undefined}
-                                            placeholder="What are you trying to map?"
-                                            className="w-full resize-y border border-[#a9a293] bg-[#f7f4eb] px-3.5 py-3 text-sm leading-6 text-[#171915] placeholder:text-[#62665f] focus:border-[#a5331d] focus:outline-2 focus:outline-offset-2 focus:outline-[#a5331d]"
+                                            className="w-full resize-y border border-[#b8c7be] bg-white px-3.5 py-3 text-sm leading-6 text-[#172522] placeholder:text-[#64736c] focus:border-[#bd4a2f] focus:outline-2 focus:outline-offset-2 focus:outline-[#bd4a2f]"
                                         />
                                         {errors.message && (
-                                            <p id="message-error" role="alert" className="mt-2 text-sm text-[#812716]">
+                                            <p id="message-error" role="alert" className="mt-2 text-sm text-[#9c3423]">
                                                 {errors.message}
                                             </p>
                                         )}
@@ -290,7 +313,7 @@ export default function Welcome({ products, posts }: WelcomeProps) {
                                     <button
                                         type="submit"
                                         disabled={processing}
-                                        className="inline-flex min-h-12 items-center justify-center bg-[#171915] px-5 text-sm font-semibold text-[#fffaf0] transition-colors hover:bg-[#343831] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a5331d] disabled:cursor-not-allowed disabled:opacity-60"
+                                        className="inline-flex min-h-12 items-center justify-center bg-[#172522] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#2d433d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#bd4a2f] disabled:cursor-not-allowed disabled:opacity-60"
                                     >
                                         {processing ? 'Sending…' : 'Send message'}
                                     </button>

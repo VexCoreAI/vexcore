@@ -1,13 +1,24 @@
 # VexCoreAI public site
 
-Read the brand as a small network engineering studio. The site should feel like a field note: clear, useful, and grounded in RouterOS work. VexView is the first product and its actual subject is network topology, not generic AI tooling.
+The site is a practical index of two RouterOS tools. Give product names, inputs, and capabilities the visual weight. Do not build a decorative network diagram or a generic SaaS hero.
 
-Design Read: an editorial field guide with an illustrative topology drawing as the identity motif. The drawing explains neighbor discovery and device relationships; its caption identifies it as an example rather than a live product screenshot. ENERGY 2 / RHYTHM 3 / MOTION 1.
+## Visual system
 
-- Palette: warm paper (`#f3efe3`) and ink (`#171915`) carry the page. Brick (`#a5331d`) marks the central connection in the topology and the primary action. Keep other interface surfaces matte.
-- Type: system sans-serif supports product details; the system serif gives major headings an editorial voice distinct from an operations dashboard. Monospace is reserved for protocol and section labels.
-- Layout: let the topology diagram share the hero with the product statement. Follow it with a plain capability list, a release log, and the contact form. Do not wrap every section in a card.
-- Rhythm: alternate a split hero, a product explanation with a definition list, a release log, and a contact section. Use whitespace to separate each job.
-- Motion: keep the page still. Native links and form controls provide the interaction; no entrance animation or looping decoration.
-- Content: describe only neighbor discovery, interface telemetry, and RouterOS inventory mapping. Do not show invented activity, performance figures, customers, or claims that VexView is monitoring live.
-- Mobile: stack the hero with the diagram, keep navigation visible in a compact second row, and let release entries and form fields reflow to one column.
+- Canvas `#f4f6f2`, dark field `#132321`, text `#172522`, muted text `#53645d`, rules `#c8d1cb`, signal `#bd4a2f`.
+- Use the system sans stack throughout. Use the monospace stack only for technical values when it makes them easier to scan.
+- Use strong alignment, thin rules, and open spacing. Avoid repeated floating cards, gradients, oversized rounded corners, and motion that does not help navigation.
+- Keep text and controls at accessible contrast. Focus indicators use the signal color. Honor reduced motion.
+
+## Page structure
+
+- A compact header links to Projects and Contact.
+- The hero states the two RouterOS jobs in plain language and links into the project list.
+- Projects are detailed rows, not generic product tiles. Each row has a project name, direct description, source link, and verified technical facts.
+- Keep the inquiry form connected to its current endpoint.
+- Do not show a project screenshot unless it comes from the running product. Do not make a mock screen look like a live product.
+
+## Responsive behavior
+
+- Keep project names and primary links visible at narrow widths.
+- Reflow details into one column without horizontal scrolling.
+- Use touch-sized links and inputs; keep labels next to their controls.

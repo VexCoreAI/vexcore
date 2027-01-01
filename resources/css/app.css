@@ -10,20 +10,19 @@
     --font-sans:
         ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
         sans-serif;
-    --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 }
 
 @layer base {
     :root {
         color-scheme: light;
-        --bg-canvas: #f3efe3;
-        --bg-surface: #ebe6d9;
-        --bg-elevated: #f7f4eb;
-        --border-subtle: #d3ccbc;
-        --text-primary: #171915;
-        --text-muted: #4f544e;
-        --accent: #a5331d;
+        --bg-canvas: #f4f6f2;
+        --bg-surface: #e8eeea;
+        --bg-elevated: #ffffff;
+        --border-subtle: #c8d1cb;
+        --text-primary: #172522;
+        --text-muted: #53645d;
+        --accent: #bd4a2f;
     }
 
     html {

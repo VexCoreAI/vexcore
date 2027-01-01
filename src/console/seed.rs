@@ -51,54 +51,93 @@ pub async fn seed(
 }
 
 async fn seed_products(console: &mut Console) -> laravel::Result<()> {
-    if Product::query().count().await? > 0 {
-        return Ok(());
+    if Product::query()
+        .filter(Product::slug.eq("vexview"))
+        .first()
+        .await?
+        .is_none()
+    {
+        create!(Product {
+            slug: "vexview",
+            name: "VexView",
+            tagline: "Read a RouterOS export as a structured dashboard.",
+            description: "Upload a .rsc or .txt export to inspect RouterOS configuration sections in an interactive dashboard. Parsing runs in the browser, so the export is not sent to a server.",
+            status: "active",
+            category: "networking",
+            repo_url: Some("https://github.com/kangtikung/CoreView"),
+            demo_url: None::<String>,
+            stack: Some("React, Vite, ReactFlow, Dagre"),
+            is_featured: true,
+            sort_order: 1,
+        })
+        .await?;
     }
 
-    create!(Product {
-        slug: "vexview",
-        name: "VexView",
-        tagline: "Inspect RouterOS neighbors and interface links in one view.",
-        description: "VexView maps MNDP and LLDP neighbor relationships and interface data into an inspectable topology for MikroTik and RouterOS networks.",
-        status: "active",
-        category: "networking",
-        repo_url: Some("https://github.com/aderamdani/CoreView"),
-        demo_url: Some("https://vexcore.ai.id/products/vexview"),
-        stack: Some("TypeScript, React, RouterOS API"),
-        is_featured: true,
-        sort_order: 1,
-    })
-    .await?;
+    if Product::query()
+        .filter(Product::slug.eq("vexlog"))
+        .first()
+        .await?
+        .is_none()
+    {
+        create!(Product {
+            slug: "vexlog",
+            name: "VexLog",
+            tagline: "Collect RouterOS syslog and audit configuration changes.",
+            description: "Receive MikroTik syslog over UDP or TCP, inspect configuration changes and login sessions, and forward selected alerts to connected services.",
+            status: "active",
+            category: "networking",
+            repo_url: Some("https://github.com/VexCoreAI/vexlog"),
+            demo_url: None::<String>,
+            stack: Some("Rust, Laravel for Rust, React, TypeScript, PostgreSQL"),
+            is_featured: true,
+            sort_order: 2,
+        })
+        .await?;
+    }
 
-    create!(Product {
-        slug: "vexlab",
-        name: "VexLab",
-        tagline: "Self-hosted homelab infrastructure & agent runtime.",
-        description: "Production homelab stack running on Proxmox VE, Docker VM, Tailscale mesh, and Cloudflare Tunnel ingress with automated backups.",
-        status: "active",
-        category: "infrastructure",
-        repo_url: Some("https://github.com/VexCoreAI/vexlab"),
-        demo_url: None::<String>,
-        stack: Some("Proxmox VE, Docker, Tailscale, Cloudflare Tunnel"),
-        is_featured: true,
-        sort_order: 2,
-    })
-    .await?;
+    if Product::query()
+        .filter(Product::slug.eq("vexlab"))
+        .first()
+        .await?
+        .is_none()
+    {
+        create!(Product {
+            slug: "vexlab",
+            name: "VexLab",
+            tagline: "Self-hosted homelab infrastructure & agent runtime.",
+            description: "Production homelab stack running on Proxmox VE, Docker VM, Tailscale mesh, and Cloudflare Tunnel ingress with automated backups.",
+            status: "active",
+            category: "infrastructure",
+            repo_url: Some("https://github.com/VexCoreAI/vexlab"),
+            demo_url: None::<String>,
+            stack: Some("Proxmox VE, Docker, Tailscale, Cloudflare Tunnel"),
+            is_featured: true,
+            sort_order: 2,
+        })
+        .await?;
+    }
 
-    create!(Product {
-        slug: "vexos",
-        name: "VexOS",
-        tagline: "Unified homelab service catalog & operations hub.",
-        description: "Centralized control plane and service directory connecting internal AI gateways, automation, and monitoring tools.",
-        status: "active",
-        category: "operations",
-        repo_url: None::<String>,
-        demo_url: Some("https://os.vexcore.ai.id"),
-        stack: Some("Rust, React, Tailscale"),
-        is_featured: false,
-        sort_order: 3,
-    })
-    .await?;
+    if Product::query()
+        .filter(Product::slug.eq("vexos"))
+        .first()
+        .await?
+        .is_none()
+    {
+        create!(Product {
+            slug: "vexos",
+            name: "VexOS",
+            tagline: "Unified homelab service catalog & operations hub.",
+            description: "Centralized control plane and service directory connecting internal AI gateways, automation, and monitoring tools.",
+            status: "active",
+            category: "operations",
+            repo_url: None::<String>,
+            demo_url: Some("https://os.vexcore.ai.id"),
+            stack: Some("Rust, React, Tailscale"),
+            is_featured: false,
+            sort_order: 3,
+        })
+        .await?;
+    }
 
     console.success("Seeded initial products.");
     Ok(())
@@ -113,8 +152,8 @@ async fn seed_posts(console: &mut Console) -> laravel::Result<()> {
         user_id: None::<u64>,
         slug: "vexcore-platform-reboot",
         title: "VexView initial release",
-        summary: "The first public release maps RouterOS neighbor discovery and interface data into an inspectable topology.",
-        body: "VexView brings discovered devices, their links, and interface details into one view for MikroTik and RouterOS network operators.",
+        summary: "VexView reads MikroTik RouterOS .rsc and .txt exports in the browser and presents their configuration sections in an interactive dashboard.",
+        body: "VexView parses a RouterOS export locally in the browser, then organizes interface, IP, firewall, VPN, QoS, and system configuration for inspection.",
         tag: "release",
         published_at: Some(laravel::now()),
     })
