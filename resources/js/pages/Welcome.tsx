@@ -1,11 +1,5 @@
 import { Form, Head, Link, usePage } from '@inertiajs/react';
-import { ArrowRight, CheckCircle2, ExternalLink, Network, Send, ShieldCheck } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
-import { CodeBlock } from '@/components/ui/code-block';
-import { Folder } from '@/components/ui/folder-component';
-import { GlassShimmerButton } from '@/components/ui/glass-shimmer-button';
-import { ParticleCard } from '@/components/ui/particle-card';
-import { WordReveal } from '@/components/ui/word-reveal';
+import { VexViewTopology } from '@/components/ui/vexview-topology';
 import { PublicLayout } from '../layouts/PublicLayout';
 import type { Post, Product, SharedProps } from '../types';
 
@@ -14,199 +8,149 @@ interface WelcomeProps {
     posts: Post[];
 }
 
-const VEXVIEW_SNIPPET = `import { discoverTopology } from '@vexcore/vexview';
-
-const mesh = await discoverTopology({
-  gateway: '192.168.110.1',
-  protocol: 'routeros-api',
-  neighbors: ['MNDP', 'LLDP'],
-});
-
-console.log(\`Active links: \${mesh.edges.length}\`);`;
-
 export default function Welcome({ products, posts }: WelcomeProps) {
     const { status } = usePage<SharedProps>().props;
-    const shouldReduceMotion = useReducedMotion();
-    const vexview = products[0] ?? null;
+    const vexview = products.find((product) => product.slug === 'vexview') ?? null;
 
     return (
         <PublicLayout>
-            <Head title="VexCore: AI-Assisted Network Tools" />
+            <Head title="VexView | RouterOS network topology">
+                <meta
+                    name="description"
+                    content="VexView maps MikroTik and RouterOS neighbor and interface data into a network topology you can inspect."
+                />
+            </Head>
 
-            {/* Hero */}
-            <section className="border-b border-[#1e2633]">
-                <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 lg:grid-cols-12 lg:items-center lg:py-28">
-                    <div className="lg:col-span-7">
-                        <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                            <WordReveal text="Network tools built with AI, starting with VexView." />
+            <section className="border-b border-[#d3ccbc]">
+                <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-14 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
+                    <div className="lg:col-span-6">
+                        <h1 className="font-serif text-[clamp(3.1rem,5vw,4.25rem)] leading-[0.98] tracking-[-0.045em] text-[#171915]">
+                            <span className="block">See how your</span>
+                            <span className="block">MikroTik network</span>
+                            <span className="block text-[#a5331d]">connects.</span>
                         </h1>
 
-                        <motion.p
-                            initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.4, delay: 0.2 }}
-                            className="mt-6 max-w-2xl text-base leading-relaxed text-[#8b95a5] sm:text-lg"
-                        >
-                            VexCore builds practical networking software assisted by AI. Our first release,{' '}
-                            <span className="font-medium text-cyan-300">VexView</span>, maps MikroTik and RouterOS
-                            topologies from live neighbor and interface data.
-                        </motion.p>
+                        <p className="mt-7 max-w-xl text-base leading-7 text-[#4f544e] sm:text-lg sm:leading-8">
+                            VexView maps RouterOS neighbor discovery and interface data into a topology you can inspect.
+                        </p>
 
-                        <motion.div
-                            initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.4, delay: 0.3 }}
-                            className="mt-9 flex flex-wrap items-center gap-4"
-                        >
-                            <a href="#products">
-                                <GlassShimmerButton as="span" variant="primary">
-                                    <span>Explore VexView</span>
-                                </GlassShimmerButton>
-                            </a>
-                            <a href="#contact">
-                                <GlassShimmerButton as="span" variant="glass">
-                                    <span>Contact Us</span>
-                                </GlassShimmerButton>
-                            </a>
-                        </motion.div>
+                        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                            <Link
+                                href="#products"
+                                className="inline-flex min-h-11 items-center justify-center bg-[#a5331d] px-5 text-sm font-semibold text-[#fffaf0] transition-colors hover:bg-[#812716] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a5331d]"
+                            >
+                                See what VexView maps
+                            </Link>
+                            {vexview?.repo_url && (
+                                <a
+                                    href={vexview.repo_url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex min-h-11 items-center text-sm font-medium text-[#171915] underline decoration-[#a5331d]/50 underline-offset-4 transition-colors hover:text-[#a5331d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a5331d]"
+                                >
+                                    View source
+                                </a>
+                            )}
+                        </div>
                     </div>
 
+                    <div className="lg:col-span-6">
+                        <VexViewTopology />
+                    </div>
+                </div>
+            </section>
+
+            <section id="products" className="scroll-mt-20 border-b border-[#d3ccbc] bg-[#ebe6d9]">
+                <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:py-24">
                     <div className="lg:col-span-5">
-                        <ParticleCard className="p-6">
-                            <div className="flex items-center justify-between border-b border-[#1e2633] pb-3 font-mono text-xs text-[#8b95a5]">
-                                <span>VexView Workspace</span>
-                                <span className="text-emerald-400">Active</span>
-                            </div>
+                        <p className="font-mono text-xs text-[#a5331d]">01 / VexView</p>
+                        <h2 className="mt-4 max-w-md font-serif text-4xl leading-tight tracking-[-0.035em] text-[#171915] sm:text-5xl">
+                            Follow the path from neighbor to device.
+                        </h2>
+                        <p className="mt-5 max-w-lg text-sm leading-7 text-[#4f544e] sm:text-base">
+                            Keep discovered devices, their connections, and interface details in one readable view for
+                            MikroTik and RouterOS networks.
+                        </p>
 
-                            <div className="my-4 flex items-center justify-center py-2">
-                                <Folder color="blue" size="sm" aria-label="VexView module bundle" />
+                        {vexview ? (
+                            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                                <Link
+                                    href={`/products/${vexview.slug}`}
+                                    className="inline-flex min-h-11 items-center border-b border-[#a5331d] text-sm font-semibold text-[#171915] transition-colors hover:text-[#a5331d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a5331d]"
+                                >
+                                    Product details
+                                </Link>
+                                {vexview.repo_url && (
+                                    <a
+                                        href={vexview.repo_url}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="inline-flex min-h-11 items-center border-b border-[#a9a293] text-sm font-medium text-[#4f544e] transition-colors hover:border-[#a5331d] hover:text-[#a5331d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a5331d]"
+                                    >
+                                        Source repository
+                                    </a>
+                                )}
                             </div>
-
-                            <div className="flex items-center justify-between rounded-lg border border-[#1e2633] bg-[#090b0f] px-4 py-2.5 font-mono text-xs text-[#8b95a5]">
-                                <span>RouterOS, MNDP, LLDP</span>
-                                <span className="text-cyan-400">Click folder</span>
-                            </div>
-                        </ParticleCard>
+                        ) : (
+                            <p className="mt-7 border-l-2 border-[#a5331d] pl-4 text-sm leading-6 text-[#4f544e]">
+                                VexView is not in the product catalog yet. The team can add it from the operator portal.
+                            </p>
+                        )}
                     </div>
+
+                    <dl className="border-t border-[#c9c2b4] lg:col-span-7">
+                        <div className="grid gap-2 border-b border-[#c9c2b4] py-5 sm:grid-cols-[minmax(8rem,0.7fr)_1.3fr] sm:gap-6">
+                            <dt className="text-sm font-semibold text-[#171915]">Discovery</dt>
+                            <dd className="text-sm leading-6 text-[#4f544e]">
+                                Neighbor relationships from MNDP and LLDP.
+                            </dd>
+                        </div>
+                        <div className="grid gap-2 border-b border-[#c9c2b4] py-5 sm:grid-cols-[minmax(8rem,0.7fr)_1.3fr] sm:gap-6">
+                            <dt className="text-sm font-semibold text-[#171915]">Interfaces</dt>
+                            <dd className="text-sm leading-6 text-[#4f544e]">
+                                Port and interface telemetry alongside each device.
+                            </dd>
+                        </div>
+                        <div className="grid gap-2 border-b border-[#c9c2b4] py-5 sm:grid-cols-[minmax(8rem,0.7fr)_1.3fr] sm:gap-6">
+                            <dt className="text-sm font-semibold text-[#171915]">Inventory</dt>
+                            <dd className="text-sm leading-6 text-[#4f544e]">
+                                A RouterOS device map that stays connected to the topology.
+                            </dd>
+                        </div>
+                    </dl>
                 </div>
             </section>
 
-            {/* Flagship Product Showcase (VexView only) */}
-            <section id="products" className="border-b border-[#1e2633] py-20">
-                <div className="mx-auto max-w-6xl px-6">
-                    <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                        <div>
-                            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                                First Release: VexView
-                            </h2>
-                            <p className="mt-2 max-w-xl text-sm text-[#8b95a5]">
-                                A network topology dashboard for MikroTik and RouterOS routers.
-                            </p>
-                        </div>
+            <section id="changelog" className="scroll-mt-20 border-b border-[#d3ccbc]">
+                <div className="mx-auto grid max-w-6xl gap-8 px-6 py-16 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:py-24">
+                    <div className="lg:col-span-4">
+                        <p className="font-mono text-xs text-[#a5331d]">02 / Release notes</p>
+                        <h2 className="mt-4 font-serif text-4xl leading-tight tracking-[-0.035em] text-[#171915] sm:text-5xl">
+                            What changed.
+                        </h2>
                     </div>
 
-                    {vexview ? (
-                        <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:items-stretch">
-                            <ParticleCard className="flex flex-col justify-between p-7 lg:col-span-6">
-                                <div>
-                                    <div className="flex items-center justify-between gap-2">
-                                        <span className="inline-flex items-center gap-1.5 rounded border border-[#1e2633] bg-[#090b0f] px-2.5 py-1 font-mono text-xs text-[#8b95a5]">
-                                            <Network className="h-3.5 w-3.5 text-cyan-400" />
-                                            {vexview.category}
-                                        </span>
-                                        <span className="font-mono text-xs uppercase text-emerald-400">
-                                            {vexview.status}
-                                        </span>
-                                    </div>
-
-                                    <h3 className="mt-5 text-3xl font-bold tracking-tight text-white">
-                                        {vexview.name}
-                                    </h3>
-                                    <p className="mt-2 text-base font-medium text-cyan-200/90">{vexview.tagline}</p>
-                                    <p className="mt-4 text-sm leading-relaxed text-[#8b95a5]">{vexview.description}</p>
-
-                                    {vexview.stack && (
-                                        <div className="mt-6 flex flex-wrap gap-2">
-                                            {vexview.stack
-                                                .split(',')
-                                                .map((item) => item.trim())
-                                                .filter(Boolean)
-                                                .map((tech) => (
-                                                    <span
-                                                        key={tech}
-                                                        className="rounded border border-[#1e2633] bg-[#090b0f] px-2.5 py-1 font-mono text-xs text-[#eef1f4]"
-                                                    >
-                                                        {tech}
-                                                    </span>
-                                                ))}
-                                        </div>
-                                    )}
-                                </div>
-
-                                <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-[#1e2633] pt-5">
-                                    <Link href={`/products/${vexview.slug}`}>
-                                        <GlassShimmerButton as="span" variant="primary">
-                                            <span>Inspect Specs</span>
-                                            <ArrowRight className="h-4 w-4" />
-                                        </GlassShimmerButton>
-                                    </Link>
-                                    {vexview.repo_url && (
-                                        <a href={vexview.repo_url} target="_blank" rel="noreferrer">
-                                            <GlassShimmerButton as="span" variant="glass">
-                                                <span>Repository</span>
-                                                <ExternalLink className="h-3.5 w-3.5" />
-                                            </GlassShimmerButton>
-                                        </a>
-                                    )}
-                                </div>
-                            </ParticleCard>
-
-                            <div className="lg:col-span-6">
-                                <CodeBlock
-                                    code={VEXVIEW_SNIPPET}
-                                    language="typescript"
-                                    accent="#22d3ee"
-                                    mode="dark"
-                                    filename="vexview.topology.ts"
-                                    highlightLines={[3, 4, 5, 6]}
-                                    className="h-full"
-                                />
-                            </div>
-                        </div>
-                    ) : (
-                        <div className="mt-10 rounded-xl border border-[#1e2633] bg-[#0f131a] p-8 text-center">
-                            <p className="font-mono text-sm text-[#8b95a5]">
-                                VexView is not seeded yet. Run <code className="text-cyan-300">vexcore:seed</code> to
-                                populate the showcase.
-                            </p>
-                        </div>
-                    )}
-                </div>
-            </section>
-
-            {/* Changelog */}
-            <section id="changelog" className="border-b border-[#1e2633] bg-[#0f131a]/40 py-20">
-                <div className="mx-auto max-w-6xl px-6">
-                    <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                        Changelog &amp; Releases
-                    </h2>
-
-                    <div className="mt-8 divide-y divide-[#1e2633] rounded-xl border border-[#1e2633] bg-[#090b0f]">
+                    <div className="lg:col-span-8">
                         {posts.length === 0 ? (
-                            <p className="p-6 font-mono text-xs text-[#8b95a5]">No published release notes yet.</p>
+                            <p className="border-t border-[#c9c2b4] py-5 text-sm leading-6 text-[#4f544e]">
+                                No release notes have been published yet.
+                            </p>
                         ) : (
                             posts.map((post) => (
-                                <article key={post.id} className="p-6">
-                                    <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
-                                        <span className="rounded border border-[#1e2633] bg-[#0f131a] px-2 py-0.5 uppercase text-cyan-300">
-                                            {post.tag}
-                                        </span>
-                                        {post.published_at && (
-                                            <span className="text-[#8b95a5]">{post.published_at.slice(0, 10)}</span>
-                                        )}
+                                <article
+                                    key={post.id}
+                                    className="grid gap-3 border-t border-[#c9c2b4] py-5 sm:grid-cols-[8rem_1fr] sm:gap-6"
+                                >
+                                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-[#5d625c]">
+                                        {post.published_at && <time>{post.published_at.slice(0, 10)}</time>}
+                                        <span className="text-[#a5331d]">{post.tag}</span>
                                     </div>
-                                    <h3 className="mt-3 text-lg font-semibold text-white">{post.title}</h3>
-                                    <p className="mt-2 text-sm leading-relaxed text-[#8b95a5]">{post.summary}</p>
+                                    <div>
+                                        <h3 className="text-base font-semibold leading-6 text-[#171915]">
+                                            {post.title}
+                                        </h3>
+                                        <p className="mt-1 text-sm leading-6 text-[#4f544e]">{post.summary}</p>
+                                    </div>
                                 </article>
                             ))
                         )}
@@ -214,124 +158,145 @@ export default function Welcome({ products, posts }: WelcomeProps) {
                 </div>
             </section>
 
-            {/* Contact / Inquiry */}
-            <section id="contact" className="py-20">
-                <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-12">
+            <section id="contact" className="scroll-mt-20 bg-[#ebe6d9]">
+                <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:py-24">
                     <div className="lg:col-span-5">
-                        <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                            Start a technical inquiry
+                        <p className="font-mono text-xs text-[#a5331d]">03 / Contact</p>
+                        <h2 className="mt-4 max-w-md font-serif text-4xl leading-tight tracking-[-0.035em] text-[#171915] sm:text-5xl">
+                            Talk through a RouterOS setup.
                         </h2>
-                        <p className="mt-4 text-sm leading-relaxed text-[#8b95a5]">
-                            Questions about VexView deployment, RouterOS topology mapping, or upcoming VexCore network
-                            tools? Send a note directly to our team.
+                        <p className="mt-5 max-w-md text-sm leading-7 text-[#4f544e] sm:text-base">
+                            Questions about VexView or mapping a MikroTik network? Send a note with the setup you are
+                            working on.
                         </p>
-                        <div className="mt-6 flex items-center gap-2 font-mono text-xs text-[#8b95a5]">
-                            <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                            <span>Rate-limited endpoint. Messages go straight to the VexCore inbox.</span>
-                        </div>
                     </div>
 
                     <div className="lg:col-span-7">
-                        <div className="rounded-xl border border-[#1e2633] bg-[#0f131a] p-6 sm:p-8">
-                            {typeof status === 'string' && status.length > 0 && (
-                                <div className="mb-6 flex items-center gap-2.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
-                                    <CheckCircle2 className="h-4 w-4 shrink-0" />
-                                    <span>{status}</span>
-                                </div>
-                            )}
+                        {typeof status === 'string' && status.length > 0 && (
+                            <p
+                                role="status"
+                                className="mb-6 border-l-2 border-[#a5331d] bg-[#f3efe3] px-4 py-3 text-sm text-[#171915]"
+                            >
+                                {status}
+                            </p>
+                        )}
 
-                            <Form action="/inquiries" method="post" resetOnSuccess className="space-y-4">
-                                {({ errors, processing }) => (
-                                    <>
-                                        <div className="grid gap-4 sm:grid-cols-2">
-                                            <div>
-                                                <label
-                                                    htmlFor="name"
-                                                    className="mb-1.5 block font-mono text-xs text-[#8b95a5]"
-                                                >
-                                                    Name
-                                                </label>
-                                                <input
-                                                    id="name"
-                                                    name="name"
-                                                    type="text"
-                                                    required
-                                                    placeholder="Your Name"
-                                                    className="w-full rounded-md border border-[#1e2633] bg-[#090b0f] px-3.5 py-2 text-sm text-white placeholder-[#4b5563] focus:border-cyan-400 focus:outline-none"
-                                                />
-                                                {errors.name && (
-                                                    <p className="mt-1 text-xs text-rose-400">{errors.name}</p>
-                                                )}
-                                            </div>
-                                            <div>
-                                                <label
-                                                    htmlFor="email"
-                                                    className="mb-1.5 block font-mono text-xs text-[#8b95a5]"
-                                                >
-                                                    Email
-                                                </label>
-                                                <input
-                                                    id="email"
-                                                    name="email"
-                                                    type="email"
-                                                    required
-                                                    placeholder="email@example.com"
-                                                    className="w-full rounded-md border border-[#1e2633] bg-[#090b0f] px-3.5 py-2 text-sm text-white placeholder-[#4b5563] focus:border-cyan-400 focus:outline-none"
-                                                />
-                                                {errors.email && (
-                                                    <p className="mt-1 text-xs text-rose-400">{errors.email}</p>
-                                                )}
-                                            </div>
-                                        </div>
-
+                        <Form action="/inquiries" method="post" resetOnSuccess className="space-y-5">
+                            {({ errors, processing }) => (
+                                <>
+                                    <div className="grid gap-5 sm:grid-cols-2">
                                         <div>
                                             <label
-                                                htmlFor="subject"
-                                                className="mb-1.5 block font-mono text-xs text-[#8b95a5]"
+                                                htmlFor="name"
+                                                className="mb-2 block text-sm font-medium text-[#171915]"
                                             >
-                                                Subject
+                                                Name
                                             </label>
                                             <input
-                                                id="subject"
-                                                name="subject"
+                                                id="name"
+                                                name="name"
                                                 type="text"
                                                 required
-                                                placeholder="Topic or deployment scope"
-                                                className="w-full rounded-md border border-[#1e2633] bg-[#090b0f] px-3.5 py-2 text-sm text-white placeholder-[#4b5563] focus:border-cyan-400 focus:outline-none"
+                                                autoComplete="name"
+                                                aria-invalid={Boolean(errors.name)}
+                                                aria-describedby={errors.name ? 'name-error' : undefined}
+                                                placeholder="Your name"
+                                                className="min-h-12 w-full border border-[#a9a293] bg-[#f7f4eb] px-3.5 text-sm text-[#171915] placeholder:text-[#62665f] focus:border-[#a5331d] focus:outline-2 focus:outline-offset-2 focus:outline-[#a5331d]"
                                             />
-                                            {errors.subject && (
-                                                <p className="mt-1 text-xs text-rose-400">{errors.subject}</p>
+                                            {errors.name && (
+                                                <p id="name-error" role="alert" className="mt-2 text-sm text-[#812716]">
+                                                    {errors.name}
+                                                </p>
                                             )}
                                         </div>
-
                                         <div>
                                             <label
-                                                htmlFor="message"
-                                                className="mb-1.5 block font-mono text-xs text-[#8b95a5]"
+                                                htmlFor="email"
+                                                className="mb-2 block text-sm font-medium text-[#171915]"
                                             >
-                                                Message
+                                                Email
                                             </label>
-                                            <textarea
-                                                id="message"
-                                                name="message"
-                                                rows={4}
+                                            <input
+                                                id="email"
+                                                name="email"
+                                                type="email"
                                                 required
-                                                placeholder="Drop your message here..."
-                                                className="w-full rounded-md border border-[#1e2633] bg-[#090b0f] px-3.5 py-2 text-sm text-white placeholder-[#4b5563] focus:border-cyan-400 focus:outline-none"
+                                                autoComplete="email"
+                                                aria-invalid={Boolean(errors.email)}
+                                                aria-describedby={errors.email ? 'email-error' : undefined}
+                                                placeholder="you@example.com"
+                                                className="min-h-12 w-full border border-[#a9a293] bg-[#f7f4eb] px-3.5 text-sm text-[#171915] placeholder:text-[#62665f] focus:border-[#a5331d] focus:outline-2 focus:outline-offset-2 focus:outline-[#a5331d]"
                                             />
-                                            {errors.message && (
-                                                <p className="mt-1 text-xs text-rose-400">{errors.message}</p>
+                                            {errors.email && (
+                                                <p
+                                                    id="email-error"
+                                                    role="alert"
+                                                    className="mt-2 text-sm text-[#812716]"
+                                                >
+                                                    {errors.email}
+                                                </p>
                                             )}
                                         </div>
+                                    </div>
 
-                                        <GlassShimmerButton type="submit" variant="primary" disabled={processing}>
-                                            <Send className="h-4 w-4" />
-                                            <span>{processing ? 'Sending...' : 'Send Inquiry'}</span>
-                                        </GlassShimmerButton>
-                                    </>
-                                )}
-                            </Form>
-                        </div>
+                                    <div>
+                                        <label
+                                            htmlFor="subject"
+                                            className="mb-2 block text-sm font-medium text-[#171915]"
+                                        >
+                                            Subject
+                                        </label>
+                                        <input
+                                            id="subject"
+                                            name="subject"
+                                            type="text"
+                                            required
+                                            aria-invalid={Boolean(errors.subject)}
+                                            aria-describedby={errors.subject ? 'subject-error' : undefined}
+                                            placeholder="VexView, deployment, or network mapping"
+                                            className="min-h-12 w-full border border-[#a9a293] bg-[#f7f4eb] px-3.5 text-sm text-[#171915] placeholder:text-[#62665f] focus:border-[#a5331d] focus:outline-2 focus:outline-offset-2 focus:outline-[#a5331d]"
+                                        />
+                                        {errors.subject && (
+                                            <p id="subject-error" role="alert" className="mt-2 text-sm text-[#812716]">
+                                                {errors.subject}
+                                            </p>
+                                        )}
+                                    </div>
+
+                                    <div>
+                                        <label
+                                            htmlFor="message"
+                                            className="mb-2 block text-sm font-medium text-[#171915]"
+                                        >
+                                            Message
+                                        </label>
+                                        <textarea
+                                            id="message"
+                                            name="message"
+                                            rows={5}
+                                            required
+                                            aria-invalid={Boolean(errors.message)}
+                                            aria-describedby={errors.message ? 'message-error' : undefined}
+                                            placeholder="What are you trying to map?"
+                                            className="w-full resize-y border border-[#a9a293] bg-[#f7f4eb] px-3.5 py-3 text-sm leading-6 text-[#171915] placeholder:text-[#62665f] focus:border-[#a5331d] focus:outline-2 focus:outline-offset-2 focus:outline-[#a5331d]"
+                                        />
+                                        {errors.message && (
+                                            <p id="message-error" role="alert" className="mt-2 text-sm text-[#812716]">
+                                                {errors.message}
+                                            </p>
+                                        )}
+                                    </div>
+
+                                    <button
+                                        type="submit"
+                                        disabled={processing}
+                                        className="inline-flex min-h-12 items-center justify-center bg-[#171915] px-5 text-sm font-semibold text-[#fffaf0] transition-colors hover:bg-[#343831] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a5331d] disabled:cursor-not-allowed disabled:opacity-60"
+                                    >
+                                        {processing ? 'Sending…' : 'Send message'}
+                                    </button>
+                                </>
+                            )}
+                        </Form>
                     </div>
                 </div>
             </section>

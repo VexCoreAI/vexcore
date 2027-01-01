@@ -1,55 +1,39 @@
-# Product
-
-<!-- impeccable:product-schema 1 -->
+# VexCoreAI public site
 
 ## Platform
 
-web
-
-Static HTML/CSS implementation (incumbent `index.html`).
+Laravel for Rust, Inertia, React, TypeScript, and Tailwind.
 
 ## Users
 
-Pengunjung homelab pribadi dan kontributor VexCoreAI yang mengecek proyek VexLab lewat satu halaman poster publik.
+Network operators and developers evaluating VexView for MikroTik and RouterOS networks.
 
-## Product Purpose
+## Product purpose
 
-Mengidentifikasi VexLab sebagai proyek homelab VexCoreAI, menyajikan komponennya (SSH, PVE, Docker, Hermes), dan mengarahkan pengunjung ke repositori khusus di github.com/VexCoreAI/vexlab.
+Explain what VexView maps, provide a direct path to its product details and source repository, publish release notes, and let visitors send a technical inquiry.
 
 ## Positioning
 
-Belum ditetapkan. Nada poster terkompresi untuk proyek homelab adalah arah yang dinyatakan di DESIGN.md, namun belum ada klaim diferensiasi pasar yang dapat dibenarkan secara benar. [Belum diatur.]
+VexView is a RouterOS network topology tool. It maps neighbor discovery and interface data into an inspectable device topology.
 
-## Operating Context
+## Capabilities and constraints
 
-Pengunjung membuka halaman sekali untuk mengetahui apa itu VexLab lalu klik melalui ke github.com/VexCoreAI/vexlab. Tidak ada akun, workspace, atau alur terautentikasi.
+- Describe MNDP and LLDP neighbor discovery, interface telemetry, and RouterOS device inventory.
+- Link to the product detail page and the configured source repository.
+- Label the hero topology drawing as illustrative. It is not live telemetry or a product screenshot.
+- Keep release notes backed by published post data. Do not add unsupported customer, uptime, performance, or security claims.
+- Use the actual inquiry form for contact.
 
-## Capabilities and Constraints
+## Brand commitments
 
-- Mengidentifikasi VexLab sebagai proyek homelab VexCoreAI.
-- Mencantumkan hanya komponen yang disediakan: SSH, PVE, Docker, Hermes.
-- Terhubung ke repositorinya (https://github.com/VexCoreAI/vexlab).
-- Tema light tetap; halaman landing publik, bukan aplikasi dengan workspace yang dapat dipilih pengguna.
-- Tidak ada font remote; system sans untuk salinan pendukung, Impact untuk nama.
-- Motion terbatas pada umpan balik hover/active; prefers-reduced-motion dihormati.
+- Warm paper `#f3efe3` and ink `#171915` provide the base palette.
+- Brick `#a5331d` is the single signal accent for emphasis and actions.
+- System serif headings create an editorial field-note voice; sans-serif supports reading; monospace labels are reserved for protocols and section indices.
+- Motion is quiet and responds to input only. Respect reduced-motion settings.
 
-## Brand Commitments
+## Product principles
 
-- Nama: VexCoreAI (produk), VexLab (proyek).
-- Palet: warm paper #f3efe3, ink #171915, dark red #a5331d untuk status dan focus/hover.
-- Type: Impact untuk VexLab; system sans untuk yang lain.
-
-## Evidence on Hand
-
-- DESIGN.md: brief visual incumbent.
-- index.html: implementasi HTML/CSS statis yang dapat dijalankan.
-- https://github.com/VexCoreAI/vexlab: repositori yang ditautkan.
-
-Tidak ada testimoni, benchmarks, harga, atau studi kasus yang ada; pekerjaan mendatang tidak boleh membuatnya bohong.
-
-## Product Principles
-
-- Identitas publik dulu: halaman adalah poster landing, bukan workspace aplikasi terautentikasi.
-- Scanabilitas: detail proyek tetap mudah di-scan di dalam layout asimetris.
-- Gerak merespons pengunjung; tidak pernah bersaing dengan pesan.
-- Tidak ada dependensi remote: font sistem saja.
+- Explain VexView through RouterOS work and topology, not broad AI marketing.
+- Prefer a readable relationship diagram and direct capability descriptions over generic SaaS cards.
+- Keep example content visibly illustrative and dynamic content tied to its database source.
+- Make mobile navigation, links, forms, and error feedback usable by keyboard and touch.

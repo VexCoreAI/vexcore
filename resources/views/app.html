@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta
             name="description"
-            content="VexCore builds AI-assisted network tools, starting with VexView for MikroTik and RouterOS topology mapping."
+            content="VexView maps MikroTik and RouterOS neighbor and interface data into a network topology you can inspect."
         >
-        <meta name="theme-color" content="#090b0f">
+        <meta name="theme-color" content="#f3efe3">
         <link rel="icon" href="data:,">
         <title>VexCore</title>
 
@@ -15,7 +15,7 @@
         {{ vite("resources/js/app.tsx", "resources/js/pages/" ~ page.component ~ ".tsx") }}
         {{ inertia_head }}
     </head>
-    <body class="bg-[#090b0f] text-[#eef1f4] antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+    <body class="bg-[#f3efe3] text-[#171915] antialiased selection:bg-[#a5331d]/20 selection:text-[#171915]">
         {{ inertia }}
     </body>
 </html>

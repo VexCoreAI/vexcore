@@ -58,8 +58,8 @@ async fn seed_products(console: &mut Console) -> laravel::Result<()> {
     create!(Product {
         slug: "vexview",
         name: "VexView",
-        tagline: "MikroTik & RouterOS network topology dashboard.",
-        description: "Interactive network topology visualization, interface telemetry, and RouterOS inventory mapping built for VexCore.",
+        tagline: "Inspect RouterOS neighbors and interface links in one view.",
+        description: "VexView maps MNDP and LLDP neighbor relationships and interface data into an inspectable topology for MikroTik and RouterOS networks.",
         status: "active",
         category: "networking",
         repo_url: Some("https://github.com/aderamdani/CoreView"),
@@ -112,9 +112,9 @@ async fn seed_posts(console: &mut Console) -> laravel::Result<()> {
     create!(Post {
         user_id: None::<u64>,
         slug: "vexcore-platform-reboot",
-        title: "VexCore Launch and VexView Showcase",
-        summary: "Launched the VexCore platform and published VexView as our first AI-assisted network topology tool for MikroTik and RouterOS.",
-        body: "VexCore now hosts our AI-assisted network tooling suite. VexView is the first release, providing RouterOS topology mapping, neighbor discovery, and live interface visibility.",
+        title: "VexView initial release",
+        summary: "The first public release maps RouterOS neighbor discovery and interface data into an inspectable topology.",
+        body: "VexView brings discovered devices, their links, and interface details into one view for MikroTik and RouterOS network operators.",
         tag: "release",
         published_at: Some(laravel::now()),
     })
